@@ -8,6 +8,7 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 @Service
@@ -16,11 +17,9 @@ public class JwtUtil {
     // Chave secreta usada para assinar e verificar tokens JWT
     //private final String secretKey = "sua-chave-secreta-super-segura-que-deve-ser-bem-longa";
 
-    private final SecretKey secretKey;
-
-    public JwtUtil(){
-        this.secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS256);
-    }
+    // Chave secreta FIXA, igual nos dois serviços (usuario e agendador)
+    private final SecretKey secretKey = Keys.hmacShaKeyFor(
+            "agendador-de-tarefas-chave-secreta-super-segura-2026".getBytes(StandardCharsets.UTF_8));
 
 
     // Extrai as claims do token JWT (informações adicionais do token)
