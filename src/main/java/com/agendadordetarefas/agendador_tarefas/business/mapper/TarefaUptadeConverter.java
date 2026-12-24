@@ -9,5 +9,5 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 @Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface TarefaUptadeConverter {
 
-    void uptadeTarefas(TarefasDTO dto, @MappingTarget TarefasEntity entity)
+    void uptadeTarefas(TarefasDTO dto, @MappingTarget TarefasEntity entity);
 }
